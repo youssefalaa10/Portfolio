@@ -1,9 +1,10 @@
 import { AnimatedLink } from "@/components/ui/animated-link";
 import { Eyebrow } from "@/components/ui/eyebrow";
-import { Download, GitHub, LinkedIn } from "@/components/ui/icons";
+import { Download } from "@/components/ui/icons";
 import { PillButton } from "@/components/ui/pill-button";
 import { Shell } from "@/components/ui/shell";
 import { Reveal } from "@/core/components/reveal";
+import { SocialIcon } from "@/core/components/social-icon";
 import { WordReveal } from "@/core/components/word-reveal";
 import { SupportCard } from "./support-card";
 import { CV_ASSET } from "@/core/config/assets";
@@ -148,18 +149,4 @@ export function AboutSection({
       </Shell>
     </section>
   );
-}
-
-/** Maps a `SocialLink.label` to its glyph. Falls back to initials for a
- * platform that doesn't have one yet, so adding a handle never needs a code
- * change here first. */
-function SocialIcon({ label }: { label: string }) {
-  switch (label) {
-    case "LinkedIn":
-      return <LinkedIn />;
-    case "GitHub":
-      return <GitHub />;
-    default:
-      return <span aria-hidden>{label.slice(0, 2)}</span>;
-  }
 }

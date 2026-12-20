@@ -1,10 +1,16 @@
 import { Eyebrow } from "@/components/ui/eyebrow";
-import { LinkedIn, Mail, Star } from "@/components/ui/icons";
+import { Khamsat, LinkedIn, Mail, Star, Upwork } from "@/components/ui/icons";
 import { PillButton } from "@/components/ui/pill-button";
 import { Shell } from "@/components/ui/shell";
 import { LineReveal } from "@/core/components/line-reveal";
 import { Reveal } from "@/core/components/reveal";
-import { CONTACT_HREF, LINKEDIN_URL, SECTION_ID } from "@/core/config/site";
+import {
+  CONTACT_HREF,
+  KHAMSAT_URL,
+  LINKEDIN_URL,
+  SECTION_ID,
+  UPWORK_URL,
+} from "@/core/config/site";
 import type { Dictionary } from "@/core/i18n/dictionaries";
 import { localeHref, type Locale } from "@/core/i18n/config";
 import { HERO_DELAY, STAGGER } from "@/core/motion/springs";
@@ -115,6 +121,24 @@ export function Hero({ locale, copy }: HeroProps) {
               className="grid size-10 place-items-center rounded-pill bg-white/70 text-foreground/70 ring-1 ring-line/70 backdrop-blur-md transition-all hover:scale-105 hover:text-foreground"
             >
               <LinkedIn />
+            </a>
+            <a
+              href={UPWORK_URL}
+              target="_blank"
+              rel="noreferrer noopener"
+              aria-label={copy.upworkLabel}
+              className="grid size-10 place-items-center rounded-pill bg-white/70 text-foreground/70 ring-1 ring-line/70 backdrop-blur-md transition-all hover:scale-105 hover:text-foreground"
+            >
+              <Upwork />
+            </a>
+            <a
+              href={KHAMSAT_URL}
+              target="_blank"
+              rel="noreferrer noopener"
+              aria-label={copy.khamsatLabel}
+              className="grid size-10 place-items-center rounded-pill bg-white/70 text-foreground/70 ring-1 ring-line/70 backdrop-blur-md transition-all hover:scale-105 hover:text-foreground"
+            >
+              <Khamsat />
             </a>
             <a
               href={CONTACT_HREF}

@@ -5,7 +5,8 @@ import { useEffect, useId, useRef, useState } from "react";
 
 import { CheckCircle, Close, Mail, WhatsApp } from "@/components/ui/icons";
 import { PillButton } from "@/components/ui/pill-button";
-import { mailtoHref, whatsappHref } from "@/core/config/site";
+import { SocialIcon } from "@/core/components/social-icon";
+import { mailtoHref, SOCIAL_LINKS, whatsappHref } from "@/core/config/site";
 import { useFocusTrap } from "@/core/hooks/use-focus-trap";
 import { useScrollLock } from "@/core/hooks/use-scroll-lock";
 import { SPRING } from "@/core/motion/springs";
@@ -20,6 +21,7 @@ export type RequestModalCopy = {
     project: { label: string; placeholder: string };
   };
   note: string;
+  socialLabel: string;
   sendWhatsapp: string;
   sendEmail: string;
   /** Contains `{name}`, `{email}` and `{project}`, filled from the form. */
@@ -116,7 +118,7 @@ export function RequestModal({ open, onClose, copy }: RequestModalProps) {
             aria-modal="true"
             aria-labelledby={headingId}
             tabIndex={-1}
-            className="relative w-full max-w-lg overflow-hidden rounded-card bg-background p-6 shadow-2xl ring-1 ring-line sm:p-8"
+            className="relative max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-card bg-background p-6 shadow-2xl ring-1 ring-line sm:p-8"
             initial={{ opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 18 }}
@@ -235,6 +237,32 @@ export function RequestModal({ open, onClose, copy }: RequestModalProps) {
                     </div>
                   </div>
                 </form>
+
+                {SOCIAL_LINKS.length > 0 ? (
+                  <div className="mt-6 flex flex-col gap-2.5 border-t border-line pt-5">
+                    <span className="text-xs text-foreground/45">
+                      {copy.socialLabel}
+                    </span>
+                    <ul className="flex flex-wrap gap-2">
+                      {SOCIAL_LINKS.map((social) => (
+                        <li key={social.label}>
+                          <a
+                            href={social.href}
+                            target="_blank"
+                            rel="noreferrer noopener"
+                            className="inline-flex items-center gap-2 rounded-pill border border-line bg-surface/50 px-3 py-1.5 text-xs font-medium text-foreground/70 transition-colors hover:border-foreground/30 hover:text-foreground"
+                          >
+                            <SocialIcon
+                              label={social.label}
+                              className="text-sm"
+                            />
+                            {social.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
               </>
             )}
           </motion.div>

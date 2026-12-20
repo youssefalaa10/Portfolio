@@ -64,6 +64,8 @@
       "scroll": "Scroll to explore"
     },
     "linkedinLabel": "Open LinkedIn profile",
+    "upworkLabel": "Open Upwork profile",
+    "khamsatLabel": "Open Khamsat services",
     "mailLabel": "Email Youssef"
   },
   "showcase": {
@@ -874,6 +876,7 @@
       }
     },
     "note": "I reply within one business day.",
+    "socialLabel": "Or find me on",
     "success": {
       "heading": "Request received",
       "body": "Thanks for reaching out — I'll get back to you within one business day.",

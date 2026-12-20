@@ -42,6 +42,12 @@ export const LINKEDIN_URL = "https://www.linkedin.com/in/youssef-alaa32/" as con
 /** Verified from the CV's link annotations — not invented. */
 export const GITHUB_URL = "https://github.com/youssefalaa10" as const;
 
+export const UPWORK_URL =
+  "https://www.upwork.com/freelancers/~0133121c94cfdf1e66?viewMode=1" as const;
+
+export const KHAMSAT_URL =
+  "https://khamsat.com/user/youssef_alaa42/services" as const;
+
 /**
  * Primary navigation.
  */
@@ -94,6 +100,8 @@ export type SocialLink = {
 export const SOCIAL_LINKS: readonly SocialLink[] = [
   { label: "LinkedIn", href: LINKEDIN_URL, tone: "accent" },
   { label: "GitHub", href: GITHUB_URL, tone: "surface" },
+  { label: "Upwork", href: UPWORK_URL, tone: "surface" },
+  { label: "Khamsat", href: KHAMSAT_URL, tone: "surface" },
 ];
 
 /**

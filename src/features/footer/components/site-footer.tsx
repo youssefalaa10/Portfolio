@@ -2,6 +2,7 @@ import { AnimatedLink } from "@/components/ui/animated-link";
 import { BrandMark, Download } from "@/components/ui/icons";
 import { Shell } from "@/components/ui/shell";
 import { LineReveal } from "@/core/components/line-reveal";
+import { SocialIcon } from "@/core/components/social-icon";
 import { CV_ASSET } from "@/core/config/assets";
 import {
   CONTACT_HREF,
@@ -111,7 +112,10 @@ export function SiteFooter({ locale, copy, navLabels }: SiteFooterProps) {
                 {SOCIAL_LINKS.map((social) => (
                   <li key={social.label}>
                     <AnimatedLink href={social.href} external from={0.65}>
-                      {social.label}
+                      <span className="inline-flex items-center gap-2">
+                        <SocialIcon label={social.label} className="text-sm" />
+                        {social.label}
+                      </span>
                     </AnimatedLink>
                   </li>
                 ))}

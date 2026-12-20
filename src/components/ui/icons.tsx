@@ -298,6 +298,24 @@ export function GitHub(props: IconProps) {
   );
 }
 
+/** Upwork glyph, flat single-colour — the simplified "Up" mark. */
+export function Upwork(props: IconProps) {
+  return (
+    <svg {...BASE} viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076l.008-.042c.207-1.143.849-3.06 2.839-3.06a2.705 2.705 0 0 1 2.703 2.703a2.707 2.707 0 0 1-2.704 2.702m0-8.14c-2.539 0-4.51 1.649-5.31 4.366c-1.22-1.834-2.148-4.036-2.687-5.892H7.828v7.112a2.55 2.55 0 0 1-2.547 2.548a2.55 2.55 0 0 1-2.545-2.548V3.492H0v7.112c0 2.914 2.37 5.303 5.281 5.303c2.913 0 5.283-2.389 5.283-5.303v-1.19c.529 1.107 1.182 2.229 1.974 3.221l-1.673 7.873h2.797l1.213-5.71c1.063.679 2.285 1.109 3.686 1.109c3 0 5.439-2.452 5.439-5.45c0-3-2.439-5.439-5.439-5.439" />
+    </svg>
+  );
+}
+
+/** Khamsat glyph, flat single-colour — the geometric segmented "5" mark. */
+export function Khamsat(props: IconProps) {
+  return (
+    <svg {...BASE} viewBox="260 260 560 560" fill="currentColor" {...props}>
+      <path d="M363.36 520.38c8.82-15.12 19.56-29.04 32.09-41.57 15.17-15.17 32.36-27.71 51.27-37.4v-78.05h60.53V280H363.36zM446.72 473.32c-49 30.54-81.95 84.4-83.31 146.07-.02.66-.03 1.32-.04 1.98s-.01 1.32-.01 1.98h83.36c0-39.91 25.21-74.06 60.53-87.35v-86.24c-21.85 4.11-42.3 12.27-60.53 23.65zM363.57 716.64h143.68V800H363.57zM540 446.72c-1.66 0-3.31.02-4.96.08v83.41c1.64-.09 3.29-.13 4.96-.13 51.43 0 93.28 41.85 93.28 93.28s-41.85 93.28-93.28 93.28h-4.96V800H540c97.4 0 176.64-79.24 176.64-176.64S637.4 446.72 540 446.72zM535.04 280h156.79v83.36H535.04z" />
+    </svg>
+  );
+}
+
 /**
  * Brand mark from `public/images/logo.svg`, recoloured to `currentColor` (the
  * source file hardcodes black) so it works on both the light header and the
