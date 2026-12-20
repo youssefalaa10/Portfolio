@@ -316,9 +316,26 @@
     "heading": [
       "Selected Work"
     ],
-    "intro": "Nineteen products, shipped end to end — fintech to fleet tracking, e-commerce to education, mobile and web alike.",
+    "intro": "Twenty products, shipped end to end — fintech to fleet tracking, e-commerce to education, mobile and web alike.",
     "viewAll": "View all work",
     "projects": {
+      "swapop": {
+        "title": "Swapop",
+        "summary": "An AI-powered marketplace for swapping, buying, and selling items based on what you have and what you want.",
+        "categoryLabel": "AI Marketplace",
+        "overview": "Swapop is a next-generation AI-powered marketplace offering a smarter, safer, and more creative way to swap, buy, and sell goods. Instead of endless listings and suspicious chats, it uses AI to match users instantly based on what they own and what they want — from swapping a phone for a bike or sneakers for a camera to trading up from everyday items toward a car or home.",
+        "features": [
+          "AI-powered instant matching between what users have and want",
+          "Swap, buy, and sell goods in one marketplace",
+          "Designed to replace endless listings and suspicious chats",
+          "Trade-up journeys from everyday items to bigger goals"
+        ],
+        "capabilities": [
+          "Smarter, safer, and more creative peer-to-peer trading",
+          "Next-generation marketplace experience built around intent",
+          "Live on Google Play"
+        ]
+      },
       "bablabab": {
         "title": "Bablabab",
         "summary": "A door-to-door e-commerce mobile application built with Flutter and Firebase.",
@@ -652,6 +669,11 @@
       "next": "Next project",
       "select": "Show project {index}",
       "all": "Every project"
+    },
+    "links": {
+      "appStore": "App Store",
+      "googlePlay": "Google Play",
+      "website": "Visit website"
     },
     "viewProject": "View case study",
     "detail": {

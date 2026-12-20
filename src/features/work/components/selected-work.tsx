@@ -33,6 +33,7 @@ export function SelectedWork({ locale, copy }: SelectedWorkProps) {
         <ProjectGrid
           locale={locale}
           copy={copy.projects}
+          linkLabels={copy.links}
           viewLabel={copy.viewProject}
           limit={HOME_PREVIEW_COUNT}
         />

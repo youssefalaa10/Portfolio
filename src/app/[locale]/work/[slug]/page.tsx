@@ -49,6 +49,7 @@ export default async function Page({ params }: Props) {
       locale={locale}
       project={project}
       entry={dictionary.work.projects[slug]}
+      linkLabels={dictionary.work.links}
       detail={dictionary.work.detail}
       whatsapp={dictionary.whatsapp}
       previous={{

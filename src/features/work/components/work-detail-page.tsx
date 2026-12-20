@@ -16,6 +16,7 @@ import type { Project } from "../data/projects";
 import { ProjectCapabilities } from "./project-capabilities";
 import { ProjectFeatures } from "./project-features";
 import { ProjectGallery } from "./project-gallery";
+import { ProjectLinks, type ProjectLinkLabels } from "./project-links";
 
 export type ProjectEntry = {
   title: string;
@@ -42,6 +43,7 @@ type WorkDetailPageProps = {
   locale: Locale;
   project: Project;
   entry: ProjectEntry;
+  linkLabels: ProjectLinkLabels;
   detail: WorkDetailCopy;
   whatsapp: WhatsAppCtaCopy;
   previous: { slug: string; title: string };
@@ -60,6 +62,7 @@ export function WorkDetailPage({
   locale,
   project,
   entry,
+  linkLabels,
   detail,
   whatsapp,
   previous,
@@ -106,6 +109,12 @@ export function WorkDetailPage({
                     </li>
                   ))}
                 </ul>
+              </Reveal>
+            ) : null}
+
+            {project.links && Object.values(project.links).some(Boolean) ? (
+              <Reveal trigger="mount" delay={0.3}>
+                <ProjectLinks links={project.links} labels={linkLabels} className="-ms-1" />
               </Reveal>
             ) : null}
           </div>

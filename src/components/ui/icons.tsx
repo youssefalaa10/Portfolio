@@ -348,3 +348,32 @@ export function BrandMark(props: IconProps) {
     </svg>
   );
 }
+
+/** Apple mark, flat single-colour — tightly cropped to match sibling icons. */
+export function Apple(props: IconProps) {
+  return (
+    <svg {...BASE} viewBox="1.5 1.5 21 21" fill="currentColor" {...props}>
+      <path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.7-1.8-3.3-1.8-1.4-.1-2.6.8-3.3.8-.7 0-1.7-.8-2.9-.8-1.5 0-2.9.9-3.7 2.3-1.6 2.7-.4 6.8 1.1 9 .8 1.1 1.6 2.3 2.8 2.2 1.1 0 1.6-.7 3-.7s1.8.7 3 .7c1.2 0 2-1.1 2.8-2.2.6-.9.9-1.4 1.3-2.4-2.3-.9-2.8-3-2.8-3.6ZM14.4 5.6c.6-.8 1-1.8.9-2.9-.9.1-2 .6-2.7 1.4-.6.7-1 1.8-.9 2.8 1 .1 2-.5 2.7-1.3Z" />
+    </svg>
+  );
+}
+
+/** Google Play prism mark, flat single-colour — optically matched to `Apple`. */
+export function GooglePlay(props: IconProps) {
+  return (
+    <svg {...BASE} viewBox="-1.5 -1.5 27 27" fill="currentColor" {...props}>
+      <path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z" />
+    </svg>
+  );
+}
+
+/** Globe mark, for live website links on web projects. */
+export function Globe(props: IconProps) {
+  return (
+    <svg {...STROKE} viewBox="1.5 1.5 21 21" strokeWidth={1.8} {...props}>
+      <circle cx={12} cy={12} r={9} />
+      <path d="M3 12h18" />
+      <path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+    </svg>
+  );
+}

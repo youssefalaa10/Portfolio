@@ -12,12 +12,14 @@ import { SPRING } from "@/core/motion/springs";
 import { cn } from "@/core/utils/cn";
 
 import { PROJECTS } from "../data/projects";
+import { ProjectLinks, type ProjectLinkLabels } from "./project-links";
 
 type ProjectCopy = { title: string; summary: string };
 
 type ProjectSpotlightProps = {
   locale: Locale;
   copy: Record<string, ProjectCopy>;
+  linkLabels: ProjectLinkLabels;
   labels: { previous: string; next: string; select: string; view: string };
   className?: string;
 };
@@ -38,6 +40,7 @@ type ProjectSpotlightProps = {
 export function ProjectSpotlight({
   locale,
   copy,
+  linkLabels,
   labels,
   className,
 }: ProjectSpotlightProps) {
@@ -110,7 +113,7 @@ export function ProjectSpotlight({
                 </ul>
               ) : null}
 
-              <div>
+              <div className="flex flex-wrap items-center justify-between gap-4">
                 <PillButton
                   href={localeHref(locale, `/work/${project.slug}`)}
                   variant="dark"
@@ -118,6 +121,8 @@ export function ProjectSpotlight({
                 >
                   {labels.view}
                 </PillButton>
+
+                <ProjectLinks links={project.links} labels={linkLabels} className="-me-1" />
               </div>
             </motion.div>
           </AnimatePresence>

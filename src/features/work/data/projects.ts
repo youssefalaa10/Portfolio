@@ -7,13 +7,13 @@
  * slug, so adding a project means one entry here plus its copy and never a
  * change to markup.
  *
- * `href` is deliberately optional and unset everywhere below: several of these
- * shipped to the App Store / Google Play, but no store URL is recorded in
- * Youssef's notes, and a guessed link is worse than none. Add it here the
- * moment a real one exists — nothing else needs to change.
+ * `links` is deliberately optional and only set where real store or live URLs
+ * are confirmed — a missing entry is hidden rather than guessed. Add a real
+ * URL here and the card, spotlight, and detail page pick it up automatically.
  */
 
 export type ProjectSlug =
+  | "swapop"
   | "bablabab"
   | "bella"
   | "kidzoo"
@@ -36,6 +36,12 @@ export type ProjectSlug =
 
 export type ProjectCategory = "mobile" | "web";
 
+export type ProjectLinks = {
+  readonly appStore?: string;
+  readonly googlePlay?: string;
+  readonly website?: string;
+};
+
 export type Project = {
   readonly slug: ProjectSlug;
   /** Cover image, relative to `public/`. Rendered with `fill` into a fixed ratio. */
@@ -45,13 +51,23 @@ export type Project = {
   /** Proper nouns — identical in every locale, so not translated. */
   readonly tags: readonly string[];
   readonly category: ProjectCategory;
-  /** Live store or site URL. Unset until a real one is confirmed — see note above. */
-  readonly href?: string;
+  /** Live app store and/or website URLs. Only populated links are displayed. */
+  readonly links?: ProjectLinks;
 };
 
 const p = (slug: string) => `/images/projects/${slug}` as const;
 
 export const PROJECTS: readonly Project[] = [
+  {
+    slug: "swapop",
+    cover: p("swapop/swapop1.avif"),
+    gallery: [p("swapop/swapop2.avif"), p("swapop/swapop3.avif")],
+    tags: ["Flutter", "AI"],
+    category: "mobile",
+    links: {
+      googlePlay: "https://play.google.com/store/apps/details?id=swapop.app",
+    },
+  },
   {
     slug: "bablabab",
     cover: p("bablabab-mockup/bablabab_1.avif"),
@@ -90,6 +106,11 @@ export const PROJECTS: readonly Project[] = [
     ],
     tags: ["Flutter", "Flutter Flame"],
     category: "mobile",
+    links: {
+      googlePlay: "https://play.google.com/store/apps/details?id=dev.annotex.kidzo",
+      appStore:
+        "https://apps.apple.com/us/app/kidzo-kids-learning-games/id6827335821?l=ar",
+    },
   },
   {
     slug: "montazah",
@@ -109,6 +130,10 @@ export const PROJECTS: readonly Project[] = [
     gallery: [p("27Services/27Services_2.avif"), p("27Services/27Services_3.avif")],
     tags: ["Flutter", "Firebase", "Google Maps"],
     category: "mobile",
+    links: {
+      appStore: "https://apps.apple.com/ae/app/27-services/id6755091478?l=ar",
+      googlePlay: "https://play.google.com/store/apps/details?id=dev.annotex.services27",
+    },
   },
   {
     slug: "hessah",
@@ -130,6 +155,9 @@ export const PROJECTS: readonly Project[] = [
     gallery: [p("ogg/ogg_2.avif")],
     tags: ["Next.js"],
     category: "web",
+    links: {
+      website: "https://oogtech.com.sa/",
+    },
   },
   {
     slug: "purefit",
@@ -149,6 +177,11 @@ export const PROJECTS: readonly Project[] = [
     gallery: [p("teacher_progress/teacher_progress_2.avif")],
     tags: ["Flutter", "Firebase"],
     category: "mobile",
+    links: {
+      appStore:
+        "https://apps.apple.com/eg/app/%D8%A7%D9%84%D8%A3%D8%AF%D8%A7%D8%A1-%D8%A7%D9%84%D9%88%D8%B8%D9%8A%D9%81%D9%8A/id6756092807",
+      googlePlay: "https://play.google.com/store/apps/details?id=dev.annotex.job",
+    },
   },
   {
     slug: "toxelpay",
@@ -170,6 +203,9 @@ export const PROJECTS: readonly Project[] = [
     gallery: [],
     tags: ["Flutter", "Firebase"],
     category: "mobile",
+    links: {
+      googlePlay: "https://play.google.com/store/apps/details?id=dev.annotex.qutof",
+    },
   },
   {
     slug: "talabak",
@@ -184,6 +220,9 @@ export const PROJECTS: readonly Project[] = [
     gallery: [],
     tags: ["React", "Node.js"],
     category: "web",
+    links: {
+      website: "https://sass-template-nine.vercel.app/",
+    },
   },
   {
     slug: "gatesOfEgypt",
@@ -191,6 +230,9 @@ export const PROJECTS: readonly Project[] = [
     gallery: [p("websites/gates-of-egypt_2.avif")],
     tags: ["React"],
     category: "web",
+    links: {
+      website: "https://gates-of-egypt.vercel.app/",
+    },
   },
   {
     slug: "rawaed",
@@ -198,6 +240,9 @@ export const PROJECTS: readonly Project[] = [
     gallery: [],
     tags: ["React"],
     category: "web",
+    links: {
+      website: "https://rawaed-business-solutions.vercel.app/",
+    },
   },
   {
     slug: "sala",

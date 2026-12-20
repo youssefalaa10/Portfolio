@@ -10,8 +10,7 @@ import { localeHref, type Locale } from "@/core/i18n/config";
 import { SPRING } from "@/core/motion/springs";
 
 import type { Project } from "../data/projects";
-
-const MotionLink = motion.create(Link);
+import { ProjectLinks, type ProjectLinkLabels } from "./project-links";
 
 type ProjectCardProps = {
   project: Project;
@@ -20,6 +19,7 @@ type ProjectCardProps = {
   summary: string;
   categoryLabel: string;
   tags: readonly string[];
+  linkLabels: ProjectLinkLabels;
   viewLabel: string;
 };
 
@@ -30,8 +30,10 @@ type ProjectCardProps = {
  * an app-store or product-showcase gallery presents a project rather than
  * burying it under decoration.
  *
- * Links to the project's own case-study page — the whole card is the target,
- * per the Roadmap's original note that `ProjectCard` was built to become one.
+ * The "View case study" link stretches across the card via `after:inset-0` so
+ * the whole surface still navigates to the case-study page, while any external
+ * store or website links sit cleanly above it at `z-10` without nesting `<a>`
+ * elements.
  */
 export function ProjectCard({
   project,
@@ -40,16 +42,15 @@ export function ProjectCard({
   summary,
   categoryLabel,
   tags,
+  linkLabels,
   viewLabel,
 }: ProjectCardProps) {
   return (
-    <MotionLink
-      href={localeHref(locale, `/work/${project.slug}`)}
-      className="group flex flex-col overflow-hidden rounded-card border border-line bg-surface"
+    <motion.article
+      className="group relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface"
       initial="rest"
       animate="rest"
       whileHover="hover"
-      whileFocus="hover"
       variants={{ rest: { y: 0 }, hover: { y: -6 } }}
       transition={SPRING.panel}
     >
@@ -90,17 +91,24 @@ export function ProjectCard({
           </ul>
         ) : null}
 
-        <span className="mt-auto inline-flex items-center gap-2 pt-2 text-sm font-medium text-foreground">
-          {viewLabel}
-          <motion.span
-            className="inline-flex"
-            variants={{ rest: { x: 0, y: 0 }, hover: { x: 2, y: -2 } }}
-            transition={SPRING.hover}
+        <div className="mt-auto flex items-center justify-between gap-4 pt-2">
+          <Link
+            href={localeHref(locale, `/work/${project.slug}`)}
+            className="inline-flex items-center gap-2 text-sm font-medium text-black after:absolute after:inset-0"
           >
-            <ArrowUpRight className="rtl:-scale-x-100" />
-          </motion.span>
-        </span>
+            {viewLabel}
+            <motion.span
+              className="inline-flex"
+              variants={{ rest: { x: 0, y: 0 }, hover: { x: 2, y: -2 } }}
+              transition={SPRING.hover}
+            >
+              <ArrowUpRight className="rtl:-scale-x-100" />
+            </motion.span>
+          </Link>
+
+          <ProjectLinks links={project.links} labels={linkLabels} className="-me-1" />
+        </div>
       </div>
-    </MotionLink>
+    </motion.article>
   );
 }

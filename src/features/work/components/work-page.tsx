@@ -45,6 +45,7 @@ export function WorkPage({ locale, copy }: WorkPageProps) {
         <ProjectSpotlight
           locale={locale}
           copy={copy.projects}
+          linkLabels={copy.links}
           labels={{
             previous: copy.spotlight.previous,
             next: copy.spotlight.next,
@@ -58,7 +59,12 @@ export function WorkPage({ locale, copy }: WorkPageProps) {
         <Reveal preset="fade-up" distance={0.625}>
           <Eyebrow>{copy.spotlight.all}</Eyebrow>
         </Reveal>
-        <ProjectGrid locale={locale} copy={copy.projects} viewLabel={copy.viewProject} />
+        <ProjectGrid
+          locale={locale}
+          copy={copy.projects}
+          linkLabels={copy.links}
+          viewLabel={copy.viewProject}
+        />
       </div>
     </Shell>
   );
